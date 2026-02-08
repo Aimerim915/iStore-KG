@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iStore KG - MacBook, iPad жана Аксессуарлар</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fbfbfd; scroll-behavior: smooth; }
+        .apple-gradient { background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%); }
+        .btn-apple { background-color: #0071e3; transition: all 0.3s ease; }
+        .btn-apple:hover { background-color: #0077ed; transform: scale(1.02); }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-shadow:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .product-img { transition: transform 0.5s ease; max-height: 200px; width: auto; }
+        .card-shadow:hover .product-img { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fab fa-apple text-2xl"></i>
+                    <span class="text-xl font-bold tracking-tight text-gray-900">iStore KG</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium text-gray-600">
+                    <a href="#macbook-section" class="hover:text-black transition">MacBook</a>
+                    <a href="#ipad-section" class="hover:text-black transition">iPad</a>
+                    <a href="#accessories-section" class="hover:text-black transition">Аксессуарлар</a>
+                    <a href="#" class="hover:text-black transition">Байланыш</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-700 hover:text-black transition">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Башкы Бөлүм -->
+    <header class="apple-gradient py-12 px-4 text-center">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight text-gray-900">AirPods Pro</h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">Ызы-чууну басуунун жаңы деңгээли жана сыйкырдуу үн.</p>
+            <div class="flex justify-center gap-4 mb-10">
+                <a href="#accessories-section" class="btn-apple text-white px-8 py-3 rounded-full font-semibold">Сатып алуу</a>
+            </div>
+            <img src="https://www.apple.com/v/airpods-pro/aj/images/meta/airpods-pro_overview__f8xv886p9ueu_og.png" alt="[AirPods Proнун сүрөтү]" class="rounded-2xl shadow-xl mx-auto max-w-full h-auto max-h-80 object-contain">
+        </div>
+    </header>
+
+    <!-- MacBook Бөлүмү -->
+    <section id="macbook-section" class="max-w-7xl mx-auto py-16 px-4">
+        <h2 class="text-3xl font-bold text-gray-900 mb-10">MacBook</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/macbook-air-midnight-select-20220606?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1653084303665" alt="[MacBook Air сүрөтү]" class="product-img mb-6">
+                <h3 class="text-xl font-bold mb-2">MacBook Air M2</h3>
+                <p class="text-gray-500 mb-4 text-sm font-bold">95,000 сом</p>
+                <button onclick="addToCart('MacBook Air M2', 95000)" class="btn-apple text-white w-full py-3 rounded-xl font-bold">Себетке</button>
+            </div>
+            <div class="bg-white p-8 rounded-3xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp14-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290" alt="[MacBook Pro 14 сүрөтү]" class="product-img mb-6">
+                <h3 class="text-xl font-bold mb-2">MacBook Pro 14 M3</h3>
+                <p class="text-gray-500 mb-4 text-sm font-bold">165,000 сом</p>
+                <button onclick="addToCart('MacBook Pro 14 M3', 165000)" class="btn-apple text-white w-full py-3 rounded-xl font-bold">Себетке</button>
+            </div>
+            <div class="bg-white p-8 rounded-3xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/mbp16-spacegray-select-202310?wid=904&hei=840&fmt=jpeg&qlt=90&.v=1697311054290" alt="[MacBook Pro 16 сүрөтү]" class="product-img mb-6">
+                <h3 class="text-xl font-bold mb-2">MacBook Pro 16 M3 Max</h3>
+                <p class="text-gray-500 mb-4 text-sm font-bold">280,000 сом</p>
+                <button onclick="addToCart('MacBook Pro 16 M3 Max', 280000)" class="btn-apple text-white w-full py-3 rounded-xl font-bold">Себетке</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- iPad Бөлүмү -->
+    <section id="ipad-section" class="bg-gray-50 py-16 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-gray-900 mb-10">iPad</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-pro-finish-select-202405-11inch-spaceblack-wifi?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1713303623916" alt="[iPad Pro сүрөтү]" class="product-img mb-4">
+                    <h3 class="font-bold">iPad Pro (M4)</h3>
+                    <p class="text-blue-600 my-2 font-bold">115,000 сом</p>
+                    <button onclick="addToCart('iPad Pro M4', 115000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Кошуу</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-air-finish-select-202405-11inch-blue-wifi?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1713302994400" alt="[iPad Air сүрөтү]" class="product-img mb-4">
+                    <h3 class="font-bold">iPad Air (M2)</h3>
+                    <p class="text-blue-600 my-2 font-bold">68,000 сом</p>
+                    <button onclick="addToCart('iPad Air M2', 68000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Кошуу</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-10th-gen-finish-select-202210-blue-wifi?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1670856358177" alt="[iPad 10 сүрөтү]" class="product-img mb-4">
+                    <h3 class="font-bold">iPad (10-муун)</h3>
+                    <p class="text-blue-600 my-2 font-bold">42,000 сом</p>
+                    <button onclick="addToCart('iPad 10th Gen', 42000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Кошуу</button>
+                </div>
+                <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                    <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/ipad-mini-finish-select-202109-purple-wifi?wid=1200&hei=630&fmt=jpeg&qlt=95&.v=1629841893000" alt="[iPad Mini сүрөтү]" class="product-img mb-4">
+                    <h3 class="font-bold">iPad mini</h3>
+                    <p class="text-blue-600 my-2 font-bold">55,000 сом</p>
+                    <button onclick="addToCart('iPad mini', 55000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Кошуу</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Аксессуарлар Бөлүмү -->
+    <section id="accessories-section" class="max-w-7xl mx-auto py-16 px-4">
+        <h2 class="text-3xl font-bold text-gray-900 mb-10">Аксессуарлар</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- AirPods Pro -->
+            <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTJV3?wid=1144&hei=1144&fmt=jpeg&qlt=95&.v=1694014871985" alt="[AirPods Pro сүрөтү]" class="product-img mb-4">
+                <h3 class="font-bold">AirPods Pro (2-муун)</h3>
+                <p class="text-green-600 my-2 font-bold">22,500 сом</p>
+                <button onclick="addToCart('AirPods Pro 2', 22500)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Себетке</button>
+            </div>
+            <!-- AirPods Max -->
+            <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/airpods-max-select-silver-202011?wid=940&hei=1112&fmt=png-alpha&.v=1604021221000" alt="[AirPods Max сүрөтү]" class="product-img mb-4">
+                <h3 class="font-bold">AirPods Max</h3>
+                <p class="text-green-600 my-2 font-bold">58,000 сом</p>
+                <button onclick="addToCart('AirPods Max', 58000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Себетке</button>
+            </div>
+            <!-- Apple Watch Ultra -->
+            <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTUW3ref_VW_34FR+watch-49-ultra2-ocean-orange_VW_34FR_WF_CO?wid=750&hei=750&trim=1,0&fmt=p-jpg&qlt=95&.v=1694501173900,1694721115160" alt="[Apple Watch Ultra сүрөтү]" class="product-img mb-4">
+                <h3 class="font-bold">Apple Watch Ultra 2</h3>
+                <p class="text-green-600 my-2 font-bold">82,000 сом</p>
+                <button onclick="addToCart('Apple Watch Ultra 2', 82000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Себетке</button>
+            </div>
+            <!-- Apple Watch Series 9 -->
+            <div class="bg-white p-6 rounded-2xl card-shadow flex flex-col items-center text-center">
+                <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/MTY93ref_VW_34FR+watch-45-alum-midnight-cell-s9_VW_34FR_WF_CO?wid=750&hei=750&trim=1,0&fmt=p-jpg&qlt=95&.v=1694501173900,1694712852784" alt="[Apple Watch 9 сүрөтү]" class="product-img mb-4">
+                <h3 class="font-bold">Apple Watch Series 9</h3>
+                <p class="text-green-600 my-2 font-bold">45,000 сом</p>
+                <button onclick="addToCart('Apple Watch Series 9', 45000)" class="btn-apple text-white px-6 py-2 rounded-lg text-sm w-full">Себетке</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Себет (Модал) -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-[100] hidden flex justify-end">
+        <div class="bg-white w-full max-w-md h-full p-8 flex flex-col shadow-2xl">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-2xl font-bold">Себет</h2>
+                <button onclick="toggleCart()" class="text-3xl">&times;</button>
+            </div>
+            <div id="cart-items" class="flex-grow overflow-y-auto space-y-4">
+                <p class="text-center text-gray-400">Себет бош...</p>
+            </div>
+            <div class="border-t pt-6 mt-4">
+                <div class="flex justify-between text-xl font-bold mb-6">
+                    <span>Жалпы:</span>
+                    <span id="total-price" class="text-blue-600">0 сом</span>
+                </div>
+                <button onclick="checkout()" class="btn-apple text-white w-full py-4 rounded-xl font-bold">Сатып алуу</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer class="bg-white py-12 border-t border-gray-100 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400 mb-6 font-bold">iStore Kyrgyzstan - Бизде эң мыкты Apple техникалары.</p>
+            <div class="flex justify-center space-x-8 text-gray-400">
+                <a href="#" class="hover:text-pink-500 text-2xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-blue-400 text-2xl"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="hover:text-green-500 text-2xl"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Кошулду ✓";
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-green-600');
+            }, 1000);
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const totalPriceEl = document.getElementById('total-price');
+            
+            cartCount.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-center text-gray-400 py-10">Себет бош...</p>';
+                total = 0;
+            } else {
+                cartItems.innerHTML = '';
+                total = 0;
+                cart.forEach((item, index) => {
+                    total += item.price;
+                    cartItems.innerHTML += `
+                        <div class="flex justify-between items-center bg-gray-50 p-4 rounded-xl">
+                            <div>
+                                <h4 class="font-bold text-sm">${item.name}</h4>
+                                <p class="text-blue-500 text-sm font-bold">${item.price.toLocaleString()} сом</p>
+                            </div>
+                            <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-600"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                });
+            }
+            totalPriceEl.innerText = total.toLocaleString() + ' сом';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert("Рахмат! Сиздин заказыңыз кабыл алынды. Жалпы сумма: " + total.toLocaleString() + " сом. Оператор байланышка чыгат.");
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
